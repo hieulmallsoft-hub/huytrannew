@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light;
+  --ink: #17201f;
+  --muted: #60706d;
+  --line: #d8e0dd;
+  --panel: #ffffff;
+  --soft: #f3f7f4;
+  --aqua: #0f8b8d;
+  --green: #3d8b53;
+  --yellow: #f4b942;
+  --red: #c8553d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #eef4f1;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.topbar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 14px clamp(18px, 4vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  backdrop-filter: blur(12px);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: var(--aqua);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.status {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 13px;
+  gap: 10px;
+}
+
+.status span {
+  background: var(--green);
+  border-radius: 999px;
+  display: block;
+  height: 10px;
+  width: 10px;
+}
+
+main {
+  display: grid;
+  gap: 18px;
+  padding: 22px clamp(18px, 4vw, 56px) 42px;
+}
+
+.hero {
+  align-items: end;
+  background:
+    linear-gradient(105deg, rgba(14, 48, 46, 0.84), rgba(15, 139, 141, 0.58)),
+    url("/api/plot/Hybrid") center / cover;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  min-height: 310px;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 54px);
+}
+
+.hero h2 {
+  font-size: clamp(28px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.03;
+  max-width: 900px;
+}
+
+.hero .eyebrow {
+  color: #f7d77a;
+  margin-bottom: 12px;
+}
+
+.hero-metric {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  min-width: 210px;
+  padding: 18px;
+}
+
+.hero-metric span,
+.hero-metric small {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-metric strong {
+  font-size: 30px;
+}
+
+.stats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat,
+.chart-panel,
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.stat {
+  display: grid;
+  gap: 7px;
+  min-height: 94px;
+  padding: 18px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat strong {
+  font-size: 25px;
+}
+
+.workspace {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.controls {
+  align-self: start;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+label {
+  color: var(--muted);
+  display: grid;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+}
+
+select,
+button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+}
+
+select {
+  background: #fff;
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+button {
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.metric-panel {
+  background: var(--soft);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px;
+  row-gap: 10px;
+}
+
+.metric-panel span {
+  color: var(--muted);
+}
+
+.metric-panel strong {
+  text-align: right;
+}
+
+.chart-panel {
+  min-width: 0;
+  padding: 18px;
+}
+
+.panel-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.panel-head h3 {
+  font-size: 20px;
+}
+
+canvas,
+#plot-image {
+  background: #fbfdfc;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+#plot-image {
+  object-fit: contain;
+}
+
+.grid-two {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
+}
+
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 13px;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  background: var(--soft);
+  color: var(--muted);
+  position: sticky;
+  top: 0;
+}
+
+@media (max-width: 900px) {
+  .topbar,
+  .hero,
+  .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .stats,
+  .workspace,
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}

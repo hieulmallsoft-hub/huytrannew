@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dự báo mực nước ngầm</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Groundwater Forecast</p>
+        <h1>Dự báo mực nước ngầm</h1>
+      </div>
+      <div class="status">
+        <span></span>
+        <strong id="data-range">Đang tải dữ liệu</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">VAR · LSTM · Hybrid</p>
+          <h2>Theo dõi dữ liệu thực, so sánh mô hình và xem sai số dự báo theo từng horizon.</h2>
+        </div>
+        <div class="hero-metric">
+          <span>Mô hình tốt nhất H14</span>
+          <strong id="best-model">--</strong>
+          <small id="best-score">RMSE --</small>
+        </div>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="workspace">
+        <aside class="controls">
+          <label>
+            Mô hình
+            <select id="model-select"></select>
+          </label>
+          <label>
+            Horizon
+            <select id="horizon-select"></select>
+          </label>
+          <div class="metric-panel">
+            <span>MAE</span>
+            <strong id="mae">--</strong>
+            <span>RMSE</span>
+            <strong id="rmse">--</strong>
+            <span>R²</span>
+            <strong id="r2">--</strong>
+          </div>
+        </aside>
+
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Actual vs Predicted</p>
+              <h3 id="chart-title">Dự báo</h3>
+            </div>
+            <button id="toggle-source" type="button">Xem ảnh gốc</button>
+          </div>
+          <canvas id="forecast-chart" width="1080" height="460"></canvas>
+          <img id="plot-image" alt="Biểu đồ dự báo xuất từ pipeline" hidden />
+        </section>
+      </section>
+
+      <section class="grid-two">
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Observed Data</p>
+              <h3>365 ngày gần nhất</h3>
+            </div>
+          </div>
+          <canvas id="history-chart" width="720" height="320"></canvas>
+        </section>
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Model Metrics</p>
+              <h3>Bảng đánh giá</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mô hình</th>
+                  <th>H</th>
+                  <th>MAE</th>
+                  <th>RMSE</th>
+                  <th>R²</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
